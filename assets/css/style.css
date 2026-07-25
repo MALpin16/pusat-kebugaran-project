@@ -1,0 +1,116 @@
+@import url(https://fonts.googleapis.com/css?family=Poppins:100,100italic,200,200italic,300,300italic,regular,italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic);
+
+:root {
+  --primary-color: #1b4ef5;
+  --primary-text: rgb(34, 34, 34);
+  --secondary-text: rgb(141, 153, 191);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  font-size: 20px;
+  display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 300px;
+  height: 100vh;
+  background-color: rgb(255, 255, 255);
+  left: 0;
+  top: 0;
+  transition: all 0.1s ease;
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+.container {
+  padding: 20px;
+}
+.sidebar.mini {
+  width: 90px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+.sidebar.mini .profile-section h2 {
+  display: none;
+}
+.sidebar.mini .profile-section {
+  display: flex;
+  justify-content: center;
+}
+.sidebar.mini li a p {
+  display: none;
+}
+.profile-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.profile-section h2 {
+  font-size: 25px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.foto-profil {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid black;
+}
+.menu {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+.menu svg {
+  height: 26px;
+  width: 26px;
+  font-weight: bold;
+}
+
+.container .line {
+  content: "";
+  display: flex;
+  border: 1px solid var(--secondary-text);
+  margin: 10px 0 10px 0;
+}
+li {
+  list-style: none;
+  margin: 20px 0 20px 0;
+}
+
+li a {
+  color: var(--secondary-text);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px;
+}
+
+li a.active {
+  background-color: var(--primary-color);
+  border-radius: 10px;
+  color: white;
+  transition: all 0.1s ease;
+  
+}
+
+.icon {
+  color: var(--secondary-text);
+  height: 30px;
+  width: 30px;
+}
+
+li a.active .icon {
+  color: white;
+}

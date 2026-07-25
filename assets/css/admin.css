@@ -1,0 +1,38 @@
+.container {
+  padding: 20px;
+}
+
+.container h2 {
+  margin-bottom: 20px;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.member-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.member-table th,
+.member-table td {
+  padding: 12px;
+  border: 1px solid #ddd;
+  text-align: left;
+  font-size: 14px;
+}
+
+.member-table th {
+  background: #2c3e50;
+  color: #fff;
+}
+
+.member-table tr:nth-child(even) {
+  background: #f8f9fa;
+}
+
+.member-table tr:hover {
+  background: #eef4ff;
+}
