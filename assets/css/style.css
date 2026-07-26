@@ -23,6 +23,7 @@ body {
 .sidebar {
   width: 300px;
   min-height: 100vh;
+  height: 100%;
   background-color: rgb(255, 255, 255);
   left: 0;
   top: 0;

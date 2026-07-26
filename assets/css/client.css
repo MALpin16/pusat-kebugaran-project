@@ -16,7 +16,9 @@
     border-radius:20px;
     box-shadow:0 4px 10px rgba(0,0,0,0.2);
 }
-
+.container-form span {
+    color: var(--primary-color);
+}
 .card-container {
     display: flex;
     gap: 20px;

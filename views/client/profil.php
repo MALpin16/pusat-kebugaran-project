@@ -8,82 +8,46 @@ require __DIR__ . '/../../helpers/member.php';
 
 $id = $_SESSION['id'];
 
+
 $member = cekMember($koneksi, $id);
 
 $query = mysqli_query(
     $koneksi,
-    "SELECT * FROM users WHERE id_user='$id'"
+    "SELECT
+        members.*,
+        membership_packages.nama_paket
+    FROM members
+    JOIN membership_packages
+        ON members.id_paket = membership_packages.id_paket WHERE id_member='$id'"
 );
+$queryPaket = mysqli_query($koneksi, "SELECT * FROM membership_packages");
 
 $user = mysqli_fetch_assoc($query);
 
 if (isset($_POST['update'])) {
+    $nama = $_POST['nama'];
+    $gender = $_POST['gender'];
+    $tglLahir = $_POST['tgl-lahir'];
+    $noHP = $_POST['no-hp'];
+    $alamat = $_POST['alamat'];
+    $tglDaftar = $_POST['tgl-daftar'];
+    $membership = $_POST['membership'];
+    $status = $_POST['status'];
+    $tglBerakhir = $_POST['tgl-berakhir'];
 
-    $username      = trim($_POST['username']);
-    $passwordLama  = $_POST['password_lama'];
-    $passwordBaru  = $_POST['password_baru'];
-    $konfirmasi    = $_POST['konfirmasi_password'];
-    $cekUsername = mysqli_query(
-        $koneksi,
-        "SELECT * FROM users
-        WHERE username='$username'
-        AND id_user != '$id'"
-    );
-    if (mysqli_num_rows($cekUsername) > 0) {
+    $update = mysqli_query($koneksi, "UPDATE members SET 
+    nama='$nama',
+    jenis_kelamin='$gender',
+    tanggal_lahir='$tglLahir',
+    no_hp='$noHP',
+    alamat='$alamat'
+    WHERE id_member='$id'");
 
-        echo "<script>
-            alert('Username sudah digunakan.');
-            window.history.back();
-        </script>";
-        exit;
-    }
-    if (!empty($passwordBaru)) {
-        if (!password_verify($passwordLama, $user['password'])) {
-            echo "<script>
-                alert('Password lama salah.');
-                window.history.back();
-            </script>";
-            exit;
-        }
-        if ($passwordBaru != $konfirmasi) {
-            echo "<script>
-                alert('Konfirmasi password tidak sesuai.');
-                window.history.back();
-            </script>";
-            exit;
-        }
-
-        $passwordHash = password_hash($passwordBaru, PASSWORD_DEFAULT);
-
-        $update = mysqli_query(
-            $koneksi,
-            "UPDATE users
-            SET
-                username='$username',
-                password='$passwordHash'
-            WHERE id_user='$id'"
-        );
-    } else {
-        $update = mysqli_query(
-            $koneksi,
-            "UPDATE users
-            SET username='$username'
-            WHERE id_user='$id'"
-        );
-    }
     if ($update) {
-        $_SESSION['username'] = $username;
         echo "<script>
-            alert('Profil berhasil diperbarui.');
+            alert('Data berhasil diupdate');
             window.location='profil.php';
         </script>";
-        exit;
-    } else {
-        echo "<script>
-            alert('Gagal memperbarui profil.');
-            window.history.back();
-        </script>";
-        exit;
     }
 }
 ?>
@@ -102,22 +66,27 @@ if (isset($_POST['update'])) {
 <body>
     <div class="container-form">
         <form method="POST">
-            Username:
-            <input type="text" name="username" required value="<?= $user['username'] ?>"><br><br>
-            Password Lama:
-            <input type="text" name="password_lama">
-
-            <br><br>
-
-            Password Baru:
-            <input type="text" name="password_baru">
-
-            <br><br>
-
-            Konfirmasi Password Baru:
-            <input type="text" name="konfirmasi_password">
-
-            <br><br>
+            Nama:
+            <input type="text" name="nama" required value="<?= $member['nama'] ?>"><br><br>
+            Jenis Kelamin:
+            <select name="gender">
+                <option value="L" <?= $member['jenis_kelamin'] == 'L' ? 'selected' : '' ?>>L</option>
+                <option value="P" <?= $member['jenis_kelamin'] == 'P' ? 'selected' : '' ?>>P</option>
+            </select><br><br>
+            Tanggal Lahir:
+            <input type="date" name="tgl-lahir" required value="<?= $member['tanggal_lahir'] ?>"><br><br>
+            Nomor HP:
+            <input type="text" name="no-hp" required value="<?= $member['no_hp'] ?>"><br><br>
+            Alamat:
+            <input type="text" name="alamat" required value="<?= $member['alamat'] ?>"><br><br>
+            Tanggal Daftar:
+            <span><?= $member['tanggal_daftar'] ?></span><br><br>
+            Paket:
+            <span><?= $member['nama_paket'] ?></span><br><br>
+            Status:
+            <span><?= $member['status_membership'] == 'Aktif' ? 'Aktif' : 'Expired' ?></span><br><br>
+            Berlaku Sampai:
+            <span><?= $member['tanggal_berakhir'] ?></span><br><br>
             <button class="beli-btn" name="update">Simpan</button>
         </form>
     </div>

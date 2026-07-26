@@ -63,7 +63,6 @@ JOIN membership_packages
             <canvas id="memberChart"></canvas>
         </div>
         <script src="/uas-pemrograman-web/assets/js/app.js"></script>
-        <script src="/uas-pemrograman-web/assets/js/admin.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
         <script>
             const ctx = document.getElementById('memberChart');
