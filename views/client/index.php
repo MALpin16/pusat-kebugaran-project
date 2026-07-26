@@ -12,7 +12,8 @@ $query = mysqli_query(
     "SELECT *
     FROM members
     JOIN membership_packages
-        ON members.id_paket = membership_packages.id_paket WHERE id_member='$id'"
+        ON members.id_paket = membership_packages.id_paket 
+    WHERE members.id_user='$id'"
 );
 
 $query_paket = mysqli_query(
@@ -32,6 +33,7 @@ $paket = mysqli_fetch_assoc($query_paket);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/uas-pemrograman-web/assets/css/style.css">
     <link rel="stylesheet" href="/uas-pemrograman-web/assets/css/client.css">
     <title>Pusat Kebugaran Badung</title>
 </head>
@@ -43,10 +45,17 @@ $paket = mysqli_fetch_assoc($query_paket);
             <h2 class="logo">Pusat Kebugaran Badung</h2>
 
             <ul>
-                <li><a href="#">Home</a></li>
-                <li><a href="#paket">Paket</a></li>
-                <li><a href="#about">Tentang</a></li>
-                <li><a href="/uas-pemrograman-web/logout.php">Logout</a></li>
+                <?php if (!isset($member['id_member'])): ?>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#paket">Paket</a></li>
+                    <li><a href="#about">Tentang</a></li>
+                    <li><a href="/uas-pemrograman-web/logout.php">Logout</a></li>
+                <?php elseif (isset($member['id_member'])): ?>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#paket">Paket</a></li>
+                    <li><a href="#about">Tentang</a></li>
+                    <li><a href="/uas-pemrograman-web/views/client/dashboard.php">Dashboard</a></li>
+                <?php endif; ?>
             </ul>
         </nav>
 
@@ -64,14 +73,9 @@ $paket = mysqli_fetch_assoc($query_paket);
                     untuk membantu kamu mencapai target fitness.
                 </p>
 
-                <a href="#paket" class="btn">
+                <a href="#paket" class="btn btn-paket">
                     Lihat Paket
                 </a>
-            </div>
-
-            <div class="hero-image">
-                <img src="/uas-pemrograman-web/assets/img/gym.jpg"
-                    alt="Gym">
             </div>
 
         </section>
@@ -85,21 +89,21 @@ $paket = mysqli_fetch_assoc($query_paket);
 
             <div class="features">
 
-                <div class="card">
+                <div class="feature-card">
                     <h3>Alat Modern</h3>
                     <p>
                         Peralatan fitness lengkap dan berkualitas.
                     </p>
                 </div>
 
-                <div class="card">
+                <div class="feature-card">
                     <h3>Trainer Profesional</h3>
                     <p>
                         Dapatkan panduan latihan yang tepat.
                     </p>
                 </div>
 
-                <div class="card">
+                <div class="feature-card">
                     <h3>Tempat Nyaman</h3>
                     <p>
                         Ruangan bersih dan nyaman untuk latihan.
@@ -131,11 +135,11 @@ $paket = mysqli_fetch_assoc($query_paket);
                             Rp <?= number_format($paket['harga']); ?>
                         </p>
 
-                        <p>
-                            <?= $paket['durasi_hari']; ?> Hari
+                        <p class="durasi">
+                            <span><?= $paket['durasi_hari']; ?></span> Hari
                         </p>
 
-                        <button>
+                        <button class="btn-paket">
                             <a href="tambah-membership.php?id_paket=<?= $paket['id_paket'] ?>">Pilih Paket</a>
 
                         </button>
@@ -148,11 +152,60 @@ $paket = mysqli_fetch_assoc($query_paket);
 
         </section>
 
+        <footer class="footer">
 
-        <footer>
-            <p>
-                © 2026 Pusat Kebugaran Badung. All Rights Reserved.
-            </p>
+            <div class="footer-content">
+
+                <div class="footer-brand">
+                    <h3>Pusat Kebugaran Badung</h3>
+
+                    <p>
+                        Tempat terbaik untuk membangun tubuh sehat
+                        dan menjalani hidup lebih aktif.
+                    </p>
+                </div>
+
+
+                <div class="footer-menu">
+
+                    <h4>Menu</h4>
+
+                    <a href="#">Home</a>
+                    <a href="#paket">Paket</a>
+                    <a href="#tentang">Tentang</a>
+
+                </div>
+
+
+                <div class="footer-contact">
+
+                    <h4>Kontak</h4>
+
+                    <p>
+                        Badung, Bali
+                    </p>
+
+                    <p>
+                        +62 812-3456-7890
+                    </p>
+
+                    <p>
+                        info@pusatkebugaran.com
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    © 2026 Pusat Kebugaran Badung. All Rights Reserved.
+                </p>
+
+            </div>
+
         </footer>
 
     </div>

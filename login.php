@@ -22,10 +22,14 @@ if (isset($_POST['login'])) {
             header("Location: index.php");
             exit;
         } else {
-            $error = "Password salah.";
+            echo "<script>
+            alert('Password salah.');
+        </script>";
         }
     } else {
-        $error = "Username tidak ditemukan.";
+        echo "<script>
+            alert('Pengguna tidak ditemukan.');
+        </script>";
     }
 }
 ?>

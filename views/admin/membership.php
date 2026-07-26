@@ -7,10 +7,34 @@ require_once __DIR__ . '/../../middleware/admin.php';
 
 require __DIR__ . '/../layouts/sidebar.php';
 
-$query = mysqli_query($koneksi, "
- SELECT * FROM membership_packages
-");
+$dataPerHalaman = 5;
 
+$halamanAktif = isset($_GET['page']) ? $_GET['page'] : 1;
+$keyword = isset($_GET['keyword'])
+    ? $_GET['keyword']
+    : '';
+
+$offset = ($halamanAktif - 1) * $dataPerHalaman;
+
+
+$count = mysqli_query(
+    $koneksi,
+    "SELECT COUNT(*) AS total FROM membership_packages WHERE nama_paket LIKE '%$keyword%'"
+);
+
+$totalData = mysqli_fetch_assoc($count)['total'];
+
+$totalHalaman = ceil($totalData / $dataPerHalaman);
+
+$query = mysqli_query(
+    $koneksi,
+    "
+    SELECT * FROM membership_packages
+    WHERE nama_paket LIKE '%$keyword%'
+    LIMIT $dataPerHalaman
+    OFFSET $offset
+    "
+);
 ?>
 
 <!DOCTYPE html>
@@ -27,7 +51,21 @@ $query = mysqli_query($koneksi, "
 <body>
     <div class="container">
         <h2>Data Membership</h2>
+        <form method="GET">
 
+            <input
+                type="text"
+                name="keyword"
+                placeholder="Cari data..."
+                value="<?= isset($_GET['keyword']) ? $_GET['keyword'] : '' ?>">
+
+            <button type="submit">
+                Cari
+            </button>
+
+        </form>
+
+        <a href="tambah-membership.php" class="tambah-btn">Tambah</a>
         <div class="table-container">
             <table class="member-table">
 
@@ -38,33 +76,46 @@ $query = mysqli_query($koneksi, "
                     <th>Harga</th>
                     <th>Edit</th>
                 </tr>
-                <a href="tambah-membership.php">Tambah</a>
 
+                <?php if (mysqli_num_rows($query) > 0): ?>
+                    <?php
+                    $no = $offset + 1;
 
-                <?php
-                $no = 1;
+                    while ($membership = mysqli_fetch_assoc($query)) :
+                    ?>
 
-                while ($membership = mysqli_fetch_assoc($query)) :
-                ?>
+                        <tr>
+                            <td><?= $no++; ?></td>
+                            <td><?= $membership['nama_paket']; ?></td>
+                            <td><?= $membership['durasi_hari']; ?></td>
+                            <td>Rp.<?= $membership['harga']; ?></td>
+                            <td>
+                                <a href="edit-membership.php?id_paket=<?= $membership['id_paket'] ?>">Edit</a>
+                                <a href="hapus-membership.php?id_paket=<?= $membership['id_paket'] ?>" onclick="return confirm('Yakin ingin menghapus data ini?')">Hapus</a>
+                            </td>
+                        </tr>
 
+                    <?php endwhile; ?>
+                <?php else: ?>
                     <tr>
-                        <td><?= $no++; ?></td>
-                        <td><?= $membership['nama_paket']; ?></td>
-                        <td><?= $membership['durasi_hari']; ?></td>
-                        <td>Rp.<?= $membership['harga']; ?></td>
-                        <td>
-                            <a href="edit-membership.php?id_paket=<?= $membership['id_paket'] ?>">Edit</a>
-                            <a href="hapus-membership.php?id_paket=<?= $membership['id_paket'] ?>" onclick="return confirm('Yakin ingin menghapus data ini?')">Hapus</a>
+                        <td colspan="4">
+                            Data tidak ditemukan
                         </td>
                     </tr>
 
-                <?php endwhile; ?>
+                <?php endif; ?>
 
             </table>
+            <div class="pagination">
+                <?php for ($i = 1; $i <= $totalHalaman; $i++): ?>
+                    <a href="?page=<?= $i; ?>&keyword=<?= $keyword; ?>"
+                        class="<?= ($i == $halamanAktif) ? 'active' : ''; ?>">
+                        <?= $i; ?>
+                    </a>
+                <?php endfor; ?>
+            </div>
         </div>
     </div>
-    require __DIR__ . '/../layouts/sidebar.php';
-
     <script src="/uas-pemrograman-web/assets/js/app.js"></script>
     <script src="/uas-pemrograman-web/assets/js/admin.js"></script>
 </body>

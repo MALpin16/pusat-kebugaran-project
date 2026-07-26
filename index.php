@@ -6,5 +6,5 @@ require_once 'middleware/middleware.php';
 if ($_SESSION['role'] == 'admin') {
     header("Location: views/admin/dashboard.php");
 } else {
-    header("Location: views/client/dashboard.php");
+    header("Location: views/client/index.php");
 }
