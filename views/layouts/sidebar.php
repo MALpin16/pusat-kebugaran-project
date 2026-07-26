@@ -85,6 +85,18 @@ $role = $_SESSION['role'];
                     </a>
                 </li>
             </ul>
+            <ul>
+                <li>
+                    <a href="/uas-pemrograman-web/views/client/index.php">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="10px" width="10px" fill="currentColor" class="icon">
+                            <path fill-rule="evenodd" d="M9.53 2.47a.75.75 0 0 1 0 1.06L4.81 8.25H15a6.75 6.75 0 0 1 0 13.5h-3a.75.75 0 0 1 0-1.5h3a5.25 5.25 0 1 0 0-10.5H4.81l4.72 4.72a.75.75 0 1 1-1.06 1.06l-6-6a.75.75 0 0 1 0-1.06l6-6a.75.75 0 0 1 1.06 0Z" clip-rule="evenodd" />
+                        </svg>
+
+                        <p>Kembali</p>
+
+                    </a>
+                </li>
+            </ul>
         <?php endif; ?>
         <ul>
             <li>
@@ -97,6 +109,7 @@ $role = $_SESSION['role'];
                 </a>
             </li>
         </ul>
+
 
 
     </div>

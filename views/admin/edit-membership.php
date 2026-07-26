@@ -47,16 +47,18 @@ if (isset($_POST['update'])) {
 </head>
 
 <body>
-    <form method="POST">
-        Nama Paket:
-        <input type="text" name="nama-paket" required value="<?= $membership['nama_paket'] ?>"><br><br>
-        Durasi Hari:
-        <input type="number" name="durasi-hari" required value="<?= $membership['durasi_hari'] ?>"><br><br>
-        Harga:
-        <input type="number" name="harga" required value="<?= $membership['harga'] ?>"><br><br>
+    <div class="container-form">
+        <form method="POST">
+            Nama Paket:
+            <input type="text" name="nama-paket" required value="<?= $membership['nama_paket'] ?>"><br><br>
+            Durasi Hari:
+            <input type="number" name="durasi-hari" required value="<?= $membership['durasi_hari'] ?>"><br><br>
+            Harga:
+            <input type="number" name="harga" required value="<?= $membership['harga'] ?>"><br><br>
 
-        <button name="update">Simpan</button>
-    </form>
+            <button name="update" class="tambah-btn">Simpan</button>
+        </form>
+    </div>
     <script src="/uas-pemrograman-web/assets/js/app.js"></script>
     <script src="/uas-pemrograman-web/assets/js/admin.js"></script>
 </body>

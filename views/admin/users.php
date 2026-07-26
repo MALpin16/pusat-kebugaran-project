@@ -53,7 +53,6 @@ $query = mysqli_query(
 
     <div class="container">
         <div class="header-hero">
-
             <h2>Data User</h2>
             <form method="GET">
 
@@ -92,8 +91,8 @@ $query = mysqli_query(
                             <td><?= $user['username']; ?></td>
                             <td><?= $user['role']; ?></td>
                             <td>
-                                <a href="edit-user.php?id_user=<?= $user['id_user'] ?>">Edit</a>
-                                <a href="hapus-user.php?id_user=<?= $user['id_user'] ?>" onclick="return confirm('Yakin ingin menghapus data ini?')">Hapus</a>
+                                <a href="edit-user.php?id_user=<?= $user['id_user'] ?>" class="tambah-btn">Edit</a>
+                                <a href="hapus-user.php?id_user=<?= $user['id_user'] ?>" class="hapus-btn" onclick="return confirm('Yakin ingin menghapus data ini?')">Hapus</a>
                             </td>
                         <?php endwhile; ?>
                     <?php else: ?>

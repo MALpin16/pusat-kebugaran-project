@@ -8,6 +8,14 @@
     margin-bottom: 10px;
 }
 
+.container-form {
+    width: 400px;
+    padding: 30px;
+    margin: 100px auto;
+    background:white;
+    border-radius:20px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
 
 .card-container {
     display: flex;
@@ -89,6 +97,7 @@
 /* NAVBAR */
 
 .navbar {
+    padding: 0 30px;
     height: 80px;
     display: flex;
     justify-content: space-between;
@@ -152,6 +161,7 @@
 }
 
 
+
 /* BUTTON */
 
 .btn {
@@ -179,10 +189,21 @@
     text-decoration: none;
 }
 
+.beli-btn {
+  display: inline-block;
+  padding: 8px 14px;
+  margin: 12px 0;
+  background: var(--primary-color, #1b4ef5);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 14px;
+}
 
-/* =========================
-   ABOUT
-========================= */
+.beli-btn:hover {
+  filter: brightness(0.95);
+}
+/* ABOUT */
 
 .about {
     margin-top: 80px;
@@ -218,11 +239,6 @@
     color: var(--primary-text);
 }
 
-
-/* =========================
-   PACKAGE
-========================= */
-
 .paket {
     margin-top: 80px;
     text-align: center;
@@ -247,6 +263,7 @@
 }
 
 
+
 .price {
     font-size: 24px;
     font-weight: bold;
@@ -259,10 +276,6 @@
     color: var(--primary-color);
 }
 
-
-/* =========================
-   FOOTER
-========================= */
 
 .footer {
     margin-top: 100px;
@@ -315,11 +328,6 @@
     border-top: 1px solid #444;
     text-align: center;
 }
-
-
-/* =========================
-   RESPONSIVE
-========================= */
 
 @media(max-width: 768px){
 

@@ -16,11 +16,13 @@ body {
   font-size: 20px;
   display: flex;
 }
-
+.container {
+  width: 100%;
+}
 /* Sidebar */
 .sidebar {
   width: 300px;
-  height: 100%;
+  min-height: 100vh;
   background-color: rgb(255, 255, 255);
   left: 0;
   top: 0;
@@ -176,4 +178,24 @@ li a.active .icon {
     margin-top: 15px;
     text-align: center;
     color: #dc2626;
+}
+
+@media (max-width: 768px) {
+
+.sidebar {
+  width: 90px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+.sidebar .profile-section h2 {
+  display: none;
+}
+.sidebar .profile-section {
+  display: flex;
+  justify-content: center;
+}
+.sidebar li a p {
+  display: none;
+}
 }

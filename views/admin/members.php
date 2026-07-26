@@ -109,8 +109,8 @@ $query_data = mysqli_query(
                             <td><?= $member['status_membership']; ?></td>
                             <td><?= $member['tanggal_berakhir']; ?></td>
                             <td>
-                                <a href="edit-member.php?id_member=<?= $member['id_member'] ?>">Edit</a>
-                                <a href="hapus-member.php?id_member=<?= $member['id_member'] ?>" onclick="return confirm('Yakin ingin menghapus data ini?')">Hapus</a>
+                                <a href="edit-member.php?id_member=<?= $member['id_member'] ?>" class="tambah-btn">Edit</a>
+                                <a href="hapus-member.php?id_member=<?= $member['id_member'] ?>" class="hapus-btn" onclick="return confirm('Yakin ingin menghapus data ini?')">Hapus</a>
                             </td>
                         </tr>
 

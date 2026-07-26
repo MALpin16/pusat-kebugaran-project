@@ -56,20 +56,46 @@ if (isset($_POST['submit'])) {
 </head>
 
 <body>
-    <form method="POST">
-        Username:
-        <input type="text" name="username" required><br><br>
-        Password:
-        <input type="text" name="password" required><br><br>
-        Role:
-        <select name="role">
-            <option value="admin">Admin</option>
-            <option value="client">Client</option>
-        </select><br><br>
-        <button type="submit" name="submit">Simpan</button>
-    </form>
+
+    <div class="container-form">
+
+        <form method="POST" class="card-form">
+
+            <h2>Tambah User</h2>
+
+            <label>
+                Username
+            </label>
+            <input type="text" name="username" required><br>
+
+
+            <label>
+                Password
+            </label>
+            <input type="password" name="password" required><br>
+
+
+            <label>
+                Role
+            </label>
+            <select name="role">
+                <option value="admin">Admin</option>
+                <option value="client">Client</option>
+            </select><br>
+
+
+            <button class="tambah-btn" type="submit" name="submit">
+                Simpan
+            </button>
+
+        </form>
+
+    </div>
+
+
     <script src="/uas-pemrograman-web/assets/js/app.js"></script>
     <script src="/uas-pemrograman-web/assets/js/admin.js"></script>
+
 </body>
 
 </html>

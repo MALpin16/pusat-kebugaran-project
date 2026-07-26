@@ -138,31 +138,33 @@ if (isset($_POST['submit'])) {
 </head>
 
 <body>
-    <form method="POST" enctype="multipart/form-data">
-        Nama:
-        <input type="text" name="nama" required><br><br>
-        Jenis Kelamin:
-        <select name="gender">
-            <option value="L" ?>L</option>
-            <option value="P">P</option>
-        </select><br><br>
-        Tanggal Lahir:
-        <input type="date" name="tgl-lahir" required><br><br>
-        Nomor HP:
-        <input type="text" name="no-hp" required><br><br>
-        Foto Profil:
-        <input type="file" name="profil" required><br><br>
-        Alamat:
-        <input type="text" name="alamat" required><br><br>
-        Paket:
-        <select name="membership">
-            <?php while ($paket = mysqli_fetch_assoc($queryPaket)) : ?>
-                <option value="<?= $paket['id_paket'] ?>" <?= $paket['id_paket'] == $id_paket ? 'selected' : '' ?>>
-                    <?= $paket['nama_paket'] ?></option>
-            <?php endwhile; ?>
-        </select><br><br>
-        <button type=" submit" name="submit">Beli</button>
-    </form>
+    <div class="container-form">
+        <form method="POST" enctype="multipart/form-data">
+            Nama:
+            <input type="text" name="nama" required><br><br>
+            Jenis Kelamin:
+            <select name="gender">
+                <option value="L" ?>L</option>
+                <option value="P">P</option>
+            </select><br><br>
+            Tanggal Lahir:
+            <input type="date" name="tgl-lahir" required><br><br>
+            Nomor HP:
+            <input type="text" name="no-hp" required><br><br>
+            Foto Profil:
+            <input type="file" name="profil" required><br><br>
+            Alamat:
+            <input type="text" name="alamat" required><br><br>
+            Paket:
+            <select name="membership">
+                <?php while ($paket = mysqli_fetch_assoc($queryPaket)) : ?>
+                    <option value="<?= $paket['id_paket'] ?>" <?= $paket['id_paket'] == $id_paket ? 'selected' : '' ?>>
+                        <?= $paket['nama_paket'] ?></option>
+                <?php endwhile; ?>
+            </select><br><br>
+            <button class="beli-btn" type=" submit" name="submit">Beli</button>
+        </form>
+    </div>
 </body>
 
 </html>

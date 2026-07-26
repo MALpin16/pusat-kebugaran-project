@@ -58,42 +58,60 @@ JOIN membership_packages
 
 <body>
     <div class="container">
-        <p>Total Member: <?= $totalMember['total'] ?></p>
-        <p>Member Aktif: <?= $memberAktif['total'] ?></p>
-        <p>Member Expired: <?= $memberExpired['total'] ?></p>
-        <p>Total Paket Membership: <?= $totalPaket['total'] ?></p>
-    </div>
-    <div class="container">
-        <h2>Data Member</h2>
-        <div class="table-container">
-            <table class="member-table">
-                <tr>
-                    <th>No</th>
-                    <th>Nama</th>
-                    <th>Jenis Kelamin</th>
-                    <th>No HP</th>
-                    <th>Paket</th>
-                    <th>Status</th>
-                    <th>Berlaku Sampai</th>
-                </tr>
-                <?php
-                $no = 1;
-                while ($member = mysqli_fetch_assoc($query)) :
-                ?>
-                    <tr>
-                        <td><?= $no++; ?></td>
-                        <td><?= $member['nama']; ?></td>
-                        <td><?= $member['jenis_kelamin']; ?></td>
-                        <td><?= $member['no_hp']; ?></td>
-                        <td><?= $member['nama_paket']; ?></td>
-                        <td><?= $member['status_membership']; ?></td>
-                        <td><?= $member['tanggal_berakhir']; ?></td>
-                    </tr>
-                <?php endwhile; ?>
-            </table>
+        <h2>Statistik</h2>
+        <div class="chart-container">
+            <canvas id="memberChart"></canvas>
         </div>
         <script src="/uas-pemrograman-web/assets/js/app.js"></script>
         <script src="/uas-pemrograman-web/assets/js/admin.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+            const ctx = document.getElementById('memberChart');
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        'Total Member',
+                        'Member Aktif',
+                        'Member Expired',
+                        'Total Paket'
+                    ],
+                    datasets: [{
+                        label: 'Jumlah',
+                        data: [
+                            <?= $totalMember['total'] ?>,
+                            <?= $memberAktif['total'] ?>,
+                            <?= $memberExpired['total'] ?>,
+                            <?= $totalPaket['total'] ?>
+                        ],
+                        backgroundColor: [
+                            '#1b4ef5',
+                            '#22c55e',
+                            '#ef4444',
+                            '#f59e0b'
+                        ],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                precision: 0
+                            }
+                        }
+                    }
+                }
+            });
+        </script>
 </body>
 
 </html>

@@ -46,16 +46,18 @@ if (isset($_POST['update'])) {
 </head>
 
 <body>
-    <form method="POST">
-        Username:
-        <input type="text" name="username" required value="<?= $user['username'] ?>"><br><br>
-        Role:
-        <select name="role">
-            <option value="admin" <?= $user['role'] == 'admin' ? 'selected' : '' ?>>Admin</option>
-            <option value="client" <?= $user['role'] == 'client' ? 'selected' : '' ?>>Client</option>
-        </select><br><br>
-        <button name="update">Simpan</button>
-    </form>
+    <div class="container-form">
+        <form method="POST">
+            Username:
+            <input type="text" name="username" required value="<?= $user['username'] ?>"><br><br>
+            Role:
+            <select name="role">
+                <option value="admin" <?= $user['role'] == 'admin' ? 'selected' : '' ?>>Admin</option>
+                <option value="client" <?= $user['role'] == 'client' ? 'selected' : '' ?>>Client</option>
+            </select><br><br>
+            <button name="update" class="tambah-btn">Simpan</button>
+        </form>
+    </div>
     <script src="/uas-pemrograman-web/assets/js/app.js"></script>
     <script src="/uas-pemrograman-web/assets/js/admin.js"></script>
 </body>

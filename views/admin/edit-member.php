@@ -67,38 +67,40 @@ if (isset($_POST['update'])) {
 </head>
 
 <body>
-    <form method="POST">
-        Nama:
-        <input type="text" name="nama" required value="<?= $member['nama'] ?>"><br><br>
-        Jenis Kelamin:
-        <select name="gender">
-            <option value="L" <?= $member['jenis_kelamin'] == 'L' ? 'selected' : '' ?>>L</option>
-            <option value="P" <?= $member['jenis_kelamin'] == 'P' ? 'selected' : '' ?>>P</option>
-        </select><br><br>
-        Tanggal Lahir:
-        <input type="date" name="tgl-lahir" required value="<?= $member['tanggal_lahir'] ?>"><br><br>
-        Nomor HP:
-        <input type="text" name="no-hp" required value="<?= $member['no_hp'] ?>"><br><br>
-        Alamat:
-        <input type="text" name="alamat" required value="<?= $member['alamat'] ?>"><br><br>
-        Tanggal Daftar:
-        <input type="date" name="tgl-daftar" required value="<?= $member['tanggal_daftar'] ?>"><br><br>
-        Paket:
-        <select name="membership">
-            <?php while ($paket = mysqli_fetch_assoc($queryPaket)) : ?>
-                <option value="<?= $paket['id_paket'] ?>" <?= $paket['id_paket'] == $member['id_paket'] ? 'selected' : '' ?>>
-                    <?= $paket['nama_paket'] ?></option>
-            <?php endwhile; ?>
-        </select><br><br>
-        Status:
-        <select name="status">
-            <option value="Aktif" <?= $member['status_membership'] == 'Aktif' ? 'selected' : '' ?>>Aktif</option>
-            <option value="Expired" <?= $member['status_membership'] == 'Expired' ? 'selected' : '' ?>>Expired</option>
-        </select><br><br>
-        Berlaku Sampai:
-        <input type="date" name="tgl-berakhir" required value="<?= $member['tanggal_berakhir'] ?>"><br><br>
-        <button name="update">Simpan</button>
-    </form>
+    <div class="container-form">
+        <form method="POST">
+            Nama:
+            <input type="text" name="nama" required value="<?= $member['nama'] ?>"><br><br>
+            Jenis Kelamin:
+            <select name="gender">
+                <option value="L" <?= $member['jenis_kelamin'] == 'L' ? 'selected' : '' ?>>L</option>
+                <option value="P" <?= $member['jenis_kelamin'] == 'P' ? 'selected' : '' ?>>P</option>
+            </select><br><br>
+            Tanggal Lahir:
+            <input type="date" name="tgl-lahir" required value="<?= $member['tanggal_lahir'] ?>"><br><br>
+            Nomor HP:
+            <input type="text" name="no-hp" required value="<?= $member['no_hp'] ?>"><br><br>
+            Alamat:
+            <input type="text" name="alamat" required value="<?= $member['alamat'] ?>"><br><br>
+            Tanggal Daftar:
+            <input type="date" name="tgl-daftar" required value="<?= $member['tanggal_daftar'] ?>"><br><br>
+            Paket:
+            <select name="membership">
+                <?php while ($paket = mysqli_fetch_assoc($queryPaket)) : ?>
+                    <option value="<?= $paket['id_paket'] ?>" <?= $paket['id_paket'] == $member['id_paket'] ? 'selected' : '' ?>>
+                        <?= $paket['nama_paket'] ?></option>
+                <?php endwhile; ?>
+            </select><br><br>
+            Status:
+            <select name="status">
+                <option value="Aktif" <?= $member['status_membership'] == 'Aktif' ? 'selected' : '' ?>>Aktif</option>
+                <option value="Expired" <?= $member['status_membership'] == 'Expired' ? 'selected' : '' ?>>Expired</option>
+            </select><br><br>
+            Berlaku Sampai:
+            <input type="date" name="tgl-berakhir" required value="<?= $member['tanggal_berakhir'] ?>"><br><br>
+            <button name="update" class="tambah-btn">Simpan</button>
+        </form>
+    </div>
     <script src="/uas-pemrograman-web/assets/js/app.js"></script>
     <script src="/uas-pemrograman-web/assets/js/admin.js"></script>
 </body>

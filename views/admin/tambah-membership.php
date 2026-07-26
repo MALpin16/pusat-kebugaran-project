@@ -54,16 +54,18 @@ if (isset($_POST['submit'])) {
 </head>
 
 <body>
-    <form method="POST">
-        Nama Paket:
-        <input type="text" name="nama-paket" required><br><br>
-        Durasi Hari:
-        <input type="number" name="durasi-hari" required><br><br>
-        Harga:
-        <input type="number" name="harga" required><br><br>
+    <div class="container-form">
+        <form method="POST">
+            Nama Paket:
+            <input type="text" name="nama-paket" required><br><br>
+            Durasi Hari:
+            <input type="number" name="durasi-hari" required><br><br>
+            Harga:
+            <input type="number" name="harga" required><br><br>
 
-        <button type="submit" name="submit">Simpan</button>
-    </form>
+            <button class="tambah-btn" type="submit" name="submit">Simpan</button>
+        </form>
+    </div>
     <script src="/uas-pemrograman-web/assets/js/app.js"></script>
     <script src="/uas-pemrograman-web/assets/js/admin.js"></script>
 </body>

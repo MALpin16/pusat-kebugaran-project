@@ -50,20 +50,22 @@ $query = mysqli_query(
 
 <body>
     <div class="container">
-        <h2>Data Membership</h2>
-        <form method="GET">
+        <div class="header-hero">
+            <h2>Data Membership</h2>
+            <form method="GET">
 
-            <input
-                type="text"
-                name="keyword"
-                placeholder="Cari data..."
-                value="<?= isset($_GET['keyword']) ? $_GET['keyword'] : '' ?>">
+                <input
+                    type="text"
+                    name="keyword"
+                    placeholder="Cari data..."
+                    value="<?= isset($_GET['keyword']) ? $_GET['keyword'] : '' ?>">
 
-            <button type="submit">
-                Cari
-            </button>
+                <button type="submit">
+                    Cari
+                </button>
 
-        </form>
+            </form>
+        </div>
 
         <a href="tambah-membership.php" class="tambah-btn">Tambah</a>
         <div class="table-container">
@@ -90,8 +92,8 @@ $query = mysqli_query(
                             <td><?= $membership['durasi_hari']; ?></td>
                             <td>Rp.<?= $membership['harga']; ?></td>
                             <td>
-                                <a href="edit-membership.php?id_paket=<?= $membership['id_paket'] ?>">Edit</a>
-                                <a href="hapus-membership.php?id_paket=<?= $membership['id_paket'] ?>" onclick="return confirm('Yakin ingin menghapus data ini?')">Hapus</a>
+                                <a href="edit-membership.php?id_paket=<?= $membership['id_paket'] ?>" class="tambah-btn">Edit</a>
+                                <a href="hapus-membership.php?id_paket=<?= $membership['id_paket'] ?>" class="hapus-btn" onclick="return confirm('Yakin ingin menghapus data ini?')">Hapus</a>
                             </td>
                         </tr>
 
