@@ -14,30 +14,29 @@ if (isset($_POST['login'])) {
 
         $user = mysqli_fetch_assoc($query);
 
-        if ($password == $user['password']) {
-
+        if ($user && password_verify($password, $user['password'])) {
             $_SESSION['login'] = true;
             $_SESSION['id'] = $user['id_user'];
             $_SESSION['username'] = $user['username'];
             $_SESSION['role'] = $user['role'];
-                header("Location: index.php");
+            header("Location: index.php");
             exit;
-
         } else {
             $error = "Password salah.";
         }
-
     } else {
         $error = "Username tidak ditemukan.";
     }
 }
 ?>
-
-<h2>Login</h2>
-<form method="POST">
-    <input type="text" name="username" placeholder="Username"><br><br>
-    <input type="password" name="password" placeholder="Password"><br><br>
-    <button type="submit" name="login">Login</button>
-</form>
+<div class="container-login">
+    <link rel="stylesheet" href="/uas-pemrograman-web/assets/css/style.css">
+    <h2 class="login-label">Login</h2>
+    <form method="POST" class="login-form">
+        <input type="text" name="username" placeholder="Username">
+        <input type="password" name="password" placeholder="Password">
+        <button type="submit" name="login">Login</button>
+    </form>
+</div>
 
 <?php if (isset($error)) echo $error; ?>

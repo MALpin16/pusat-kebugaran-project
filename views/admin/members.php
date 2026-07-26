@@ -1,34 +1,35 @@
+<?php
+require_once __DIR__ . '/../../config/koneksi.php';
+// Konfirmasi login
+require_once __DIR__ . '/../../middleware/middleware.php';
+// Konfirmasi admin
+require_once __DIR__ . '/../../middleware/admin.php';
+
+require __DIR__ . '/../layouts/sidebar.php';
+
+$query = mysqli_query($koneksi, "
+    SELECT
+        members.*,
+        membership_packages.nama_paket
+    FROM members
+    JOIN membership_packages
+        ON members.id_paket = membership_packages.id_paket
+");
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/uas-pemrograman-web/assets/css/style.css">
     <link rel="stylesheet" href="/uas-pemrograman-web/assets/css/admin.css">
     <title>Members</title>
 </head>
 
 <body>
-    <?php
-    require_once __DIR__ . '/../../config/koneksi.php';
-    // Konfirmasi login
-    require_once __DIR__ . '/../../middleware/middleware.php';
-    // Konfirmasi admin
-    require_once __DIR__ . '/../../middleware/admin.php';
-
-    require __DIR__ . '/../layouts/sidebar.php';
-
-    $query = mysqli_query($koneksi, "
- SELECT
-        members.*,
-        membership_packages.nama_paket
-    FROM members
-    JOIN membership_packages
-        ON members.id_package = membership_packages.id_package
-");
-
-    ?>
-
     <div class="container">
         <h2>Data Member</h2>
 
@@ -45,9 +46,11 @@
                     <th>Tanggal Daftar</th>
                     <th>Paket</th>
                     <th>Status</th>
-                    <th>Tanggal Mulai</th>
                     <th>Berlaku Sampai</th>
+                    <th>Edit</th>
                 </tr>
+                <a href="tambah-member.php">Tambah</a>
+
 
                 <?php
                 $no = 1;
@@ -65,8 +68,11 @@
                         <td><?= $member['tanggal_daftar']; ?></td>
                         <td><?= $member['nama_paket']; ?></td>
                         <td><?= $member['status_membership']; ?></td>
-                        <td><?= $member['tanggal_mulai']; ?></td>
                         <td><?= $member['tanggal_berakhir']; ?></td>
+                        <td>
+                            <a href="edit-member.php?id_member=<?= $member['id_member'] ?>">Edit</a>
+                            <a href="hapus-member.php?id_member=<?= $member['id_member'] ?>" onclick="return confirm('Yakin ingin menghapus data ini?')">Hapus</a>
+                        </td>
                     </tr>
 
                 <?php endwhile; ?>
@@ -74,7 +80,8 @@
             </table>
         </div>
     </div>
-
+    <script src="/uas-pemrograman-web/assets/js/app.js"></script>
+    <script src="/uas-pemrograman-web/assets/js/admin.js"></script>
 </body>
 
 </html>
